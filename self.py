@@ -42,7 +42,7 @@ if prompt := st.chat_input("Pose ta question sur une demande de crédit..."):
 
     with st.chat_message("assistant"):
         with st.spinner("Analyse en cours (Self-Consistency)..."):
-            model = ChatGoogleGenerativeAI(model="gemini-1.5-flash", google_api_key=api_key)
+            model = ChatGoogleGenerativeAI(model=os.getenv("GEMINI_MODEL", "gemini-3.8-flash"), google_api_key=api_key)
 
             # Générer plusieurs raisonnements (ex: 5)
             raisonnements = []

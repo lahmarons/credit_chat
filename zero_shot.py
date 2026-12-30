@@ -21,7 +21,7 @@ donnees_ligne_par_ligne = df.fillna("NA").astype(str).to_dict(orient="records")
 
 # 5. Initialisation du modèle Gemini
 model = ChatGoogleGenerativeAI(
-    model="gemini-2.5-pro",
+    model=os.getenv("GEMINI_MODEL", "gemini-3.8-flash"),
     google_api_key=api_key,
 )
 

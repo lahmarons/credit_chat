@@ -29,7 +29,7 @@ max_tokens = st.sidebar.slider("Max tokens", 64, 2048, 512, 64)
 
 # 🤖 Initialisation modèle (❗ modèle corrigé)
 model = ChatGoogleGenerativeAI(
-    model="gemini-1.5-flash",
+    model=os.getenv("GEMINI_MODEL", "gemini-3.8-flash"),
     google_api_key=api_key,
     temperature=temperature,
     max_output_tokens=max_tokens

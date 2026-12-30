@@ -33,7 +33,7 @@ echantillon = df_clean.head(5).to_dict(orient="records")
 # 4. Initialisation du modèle
 # ==========================
 model = ChatGoogleGenerativeAI(
-    model="gemini-2.5-pro",
+    model=os.getenv("GEMINI_MODEL", "gemini-3.8-flash"),
     google_api_key=api_key,
 )
 
